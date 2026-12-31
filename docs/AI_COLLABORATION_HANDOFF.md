@@ -24,7 +24,7 @@ That claim is **not verified**:
 - Therefore the claimed line numbers, code paths, RLS migration, and “production-ready” conclusion must not be treated as evidence. Obtain an actual PR URL, commit SHA, and repository before reviewing such claims.
 
 Technical cautions:
-- Do not invent Spotify scopes or endpoints. Validate all OAuth scopes and Web API routes against Spotify's official documentation.
+- Do not invent Spotify scopes or endpoints. The official scope for recent plays is `user-read-recently-played`; `user-read-latestly-played` is not a documented Spotify scope. The endpoint is `GET https://api.spotify.com/v1/me/player/recently-played`; it reads the current authenticated user's history and does not accept a `user_ids` parameter.
 - Spotify's Web API does not provide a general playback WebSocket endpoint as claimed in the report.
 - A read of a row cannot set a database flag; `replay_triggered` must be part of an explicit, authenticated write path if ever required.
 - Do not add an unused `replay_triggered` column or migration without a real product requirement and reviewed migration plan.
